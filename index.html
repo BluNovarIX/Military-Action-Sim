@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Static GitHub Pages entry point. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,52 +6,117 @@
 <meta name="theme-color" content="#111813">
 <title>Military Action Sim</title>
 <style>
-:root{color-scheme:dark;--bg:#111813;--panel:#1b261e;--panel2:#263329;--line:#465447;--text:#edf2e9;--muted:#b4c0b1;--accent:#b7c88e;--army:#78865b;--air:#5685b5;--navy:#344d69;--intel:#69747b;--support:#a87945}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button,select{font:inherit;color:inherit}button{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:9px 11px;min-height:38px;touch-action:manipulation}button:active{filter:brightness(1.2)}button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{height:52px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#18221b;border-bottom:1px solid var(--line)}.brand strong{display:block;font-size:13px;letter-spacing:.05em}.brand small{font-size:10px;color:var(--muted)}.top{display:flex;gap:6px}.top button{font-size:11px;padding:6px 9px;min-height:33px}main{max-width:1200px;margin:auto;padding:9px;display:grid;gap:8px}.branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.branch{background:var(--panel);font-size:11px;font-weight:650;padding:7px 2px;border-color:transparent}.branch:before{content:"";display:block;width:19px;height:4px;border-radius:4px;margin:0 auto 5px;background:var(--branch)}.branch.active{outline:1px solid var(--accent);background:#2a392d}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:8px;min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden;min-width:0}.maphead{padding:9px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:11px}.muted{color:var(--muted);font-size:11px;line-height:1.45}.stage{height:min(62vh,560px);min-height:280px;position:relative;background:#173044;overflow:hidden}svg{display:block;width:100%;height:100%;background:#173044}.hint{position:absolute;bottom:8px;left:8px;background:#101a20d9;padding:5px 7px;border-radius:6px;font-size:10px}.zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:5px}.zoom button{background:#15231ddd;min-height:34px}.side{padding:10px;display:grid;align-content:start;gap:11px}.side h2{font-size:12px;margin:0 0 6px}.control{display:grid;gap:5px;margin-top:8px}.control label{font-size:11px;color:var(--muted)}select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px}.actions{display:flex;gap:6px}.actions button{flex:1;font-size:11px}.primary{background:#43583b;border-color:#72865e}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{background:var(--panel2);padding:8px;border-radius:8px}.stat b{display:block;font-size:17px}.stat small{font-size:10px;color:var(--muted)}.status{font-size:11px;color:var(--accent);min-height:16px}.branchinfo{border-left:3px solid var(--army);padding-left:8px}footer{text-align:center;color:var(--muted);font-size:10px;padding:2px}
-@media(max-width:700px){main{padding:7px;gap:7px}.workspace{grid-template-columns:1fr}.stage{height:47vh;min-height:260px;max-height:470px}.side{grid-template-columns:1fr 1fr;gap:9px;padding:9px}.wide{grid-column:1/-1}.branch{font-size:10px;min-height:41px}}
-@media(max-width:360px){.branch{font-size:9px}.top button{padding:5px 7px}.stage{height:42vh}}
+:root{color-scheme:dark;--bg:#101711;--panel:#1a241d;--panel2:#253128;--line:#465447;--ink:#edf2e9;--mute:#aebbac;--accent:#b8c78e;--army:#78865b;--air:#5685b5;--navy:#344d69;--intel:#69747b;--support:#a87945}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}button,select{font:inherit;color:inherit}button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:38px;touch-action:manipulation}button:active{filter:brightness(1.2)}button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.primary{background:#43583b;border-color:#71865e;font-weight:700}.muted{color:var(--mute);font-size:11px;line-height:1.45}
+header{height:46px;position:absolute;z-index:10;left:0;right:0;top:0;background:#17211a;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 9px}.brand{font-size:12px;font-weight:800;letter-spacing:.06em;margin-right:auto}.header-actions{display:flex;gap:5px}.header-actions button{min-height:32px;padding:5px 8px;font-size:11px}
+#mapWrap{position:absolute;inset:46px 0 0;background:#173044;overflow:hidden}#map{width:100%;height:100%;display:block;touch-action:pan-y}#map text{font-family:inherit;pointer-events:none}
+.map-tools{position:absolute;right:9px;bottom:10px;display:flex;gap:5px}.map-tools button{min-width:36px;background:#14221ddd}
+#setup{position:absolute;z-index:20;top:54px;left:9px;width:min(300px,calc(100vw - 18px));max-height:calc(100dvh - 64px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px #0008;overflow:hidden}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:10px 11px;border-bottom:1px solid var(--line);font-size:13px;font-weight:800}.panel-body{padding:10px;display:flex;flex-direction:column;gap:9px;overflow:auto;overscroll-behavior:contain}.field{display:grid;gap:5px}.field label{font-size:11px;color:var(--mute)}select{width:100%;min-height:39px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--panel2)}.branch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.branch{padding:7px 2px;font-size:10px;min-height:43px;border-color:transparent;background:var(--panel2)}.branch:before{content:"";display:block;height:4px;border-radius:3px;background:var(--branch);margin:0 2px 5px}.branch.active{outline:2px solid var(--branch);background:#303d31}.region-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.region-btn{text-align:left;font-size:11px;padding:7px}.region-btn.active{border-color:var(--accent);background:#354331}.step-note{padding:7px 8px;background:#121b15;border:1px solid #344337;border-radius:7px;font-size:11px;line-height:1.4}.setup-actions{display:flex;gap:6px}.setup-actions button{flex:1;font-size:11px}
+#dock{position:absolute;z-index:12;left:8px;top:54px;display:none;flex-direction:column;gap:5px;padding:5px;background:transparent}.dock-btn{width:42px;height:42px;min-height:42px;padding:3px;border-radius:10px;background:var(--panel);box-shadow:0 2px 9px #0005;font-size:18px}.dock-btn.active{outline:2px solid var(--accent);outline-offset:1px}
+#gamePanel{position:absolute;z-index:13;left:58px;top:54px;width:min(285px,calc(100vw - 68px));max-height:calc(100dvh - 66px);display:none;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:11px;box-shadow:0 6px 24px #0008;overflow:hidden}.game-body{padding:9px;overflow:auto;display:flex;flex-direction:column;gap:8px}.game-body h3{font-size:12px;margin:2px 0}.game-body button{font-size:11px;text-align:left}.menu-row{padding:8px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;font-size:11px}.statusbar{position:absolute;z-index:8;bottom:10px;left:60px;right:60px;text-align:center;pointer-events:none}.statusbar span{display:inline-block;padding:5px 9px;background:#111bdfd9;border-radius:7px;font-size:10px;color:#eaf0e8}
+.hidden{display:none!important}
+@media(max-width:600px){header{height:42px;padding:0 6px}.brand{font-size:10px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.header-actions button{font-size:10px;padding:4px 6px;min-height:30px}#mapWrap{inset:42px 0 0}#setup{top:48px;left:7px;width:min(250px,calc(100vw - 14px));max-height:calc(100dvh - 56px)}.panel-head{padding:8px 9px}.panel-body{padding:8px;gap:7px}.branch{font-size:9px;min-height:39px}.branch-grid{gap:3px}.dock-btn{width:38px;height:38px;min-height:38px;font-size:17px}#dock{left:5px;top:48px;gap:4px;padding:3px}#gamePanel{left:49px;top:48px;width:min(255px,calc(100vw - 57px));max-height:calc(100dvh - 56px)}.statusbar{left:50px;right:8px;bottom:8px;text-align:left}.map-tools{right:7px;bottom:8px}.map-tools button{min-width:33px;min-height:34px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><strong>MILITARY ACTION SIM</strong><small>BROWSER GAME · EARLY PROTOTYPE</small></div><div class="top"><button id="pause">Ⅱ Pause</button><button id="settings">⚙ Settings</button></div></header>
-<main>
-<nav class="branches" aria-label="Military branches">
-<button class="branch active" style="--branch:var(--army)" data-name="Army" data-info="Land operations, infantry, armour, engineering and logistics." data-colour="#78865b">Army</button>
-<button class="branch" style="--branch:var(--air)" data-name="Air Force" data-info="Air operations, transport, reconnaissance and air support." data-colour="#5685b5">Air Force</button>
-<button class="branch" style="--branch:var(--navy)" data-name="Navy" data-info="Maritime operations, fleets, sea lanes and naval facilities." data-colour="#344d69">Navy</button>
-<button class="branch" style="--branch:var(--intel)" data-name="Intelligence" data-info="Surveillance, intelligence gathering and strategic analysis." data-colour="#69747b">Intelligence</button>
-<button class="branch" style="--branch:var(--support)" data-name="Support" data-info="Medical, engineering, supply, maintenance and humanitarian response." data-colour="#a87945">Support</button>
+<header><div class="brand">MILITARY ACTION SIM</div><div class="header-actions"><button id="pause">Ⅱ Pause</button><button id="settings">⚙</button></div></header>
+<div id="mapWrap">
+<svg id="map" viewBox="0 0 1100 680" role="img" aria-label="Fictional strategic world map">
+<rect width="1100" height="680" fill="#173044"/><text x="550" y="330" text-anchor="middle" fill="#d5e1e7" font-size="22">Generate a world to begin</text>
+</svg>
+<div class="map-tools"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="north" aria-label="Reset map view">N</button></div>
+</div>
+<section id="setup">
+<div class="panel-head"><span>NEW CAMPAIGN · WORLD SETUP</span><button id="closeSetup" aria-label="Close setup" style="display:none">×</button></div>
+<div class="panel-body">
+<div class="field"><label for="worldSize">WORLD SCALE</label><select id="worldSize"><option value="compact">Compact world</option><option value="standard" selected>Standard world</option><option value="large">Expansive world</option></select></div>
+<div class="field"><label for="countryDensity">COUNTRY DISTRIBUTION</label><select id="countryDensity"><option value="sparse" selected>Fewer, more spacious countries</option><option value="mixed">Balanced distribution</option><option value="dense">More countries</option></select></div>
+<div class="setup-actions"><button class="primary" id="generate">Generate world</button><button id="randomise">Randomise</button></div>
+<div class="field"><label>1 · SELECT YOUR STARTING BRANCH</label><div class="branch-grid">
+<button class="branch active" style="--branch:var(--army)" data-branch="Army">Army</button><button class="branch" style="--branch:var(--air)" data-branch="Air Force">Air</button><button class="branch" style="--branch:var(--navy)" data-branch="Navy">Navy</button><button class="branch" style="--branch:var(--intel)" data-branch="Intelligence">Intel</button><button class="branch" style="--branch:var(--support)" data-branch="Support">Support</button>
+</div></div>
+<div class="field"><label>2 · CHOOSE A REGION TO PLAY AS</label><div id="regions" class="region-list"><div class="step-note">Generate a world, then select a land region on the map or from the list.</div></div></div>
+<div class="field"><label for="facility">3 · FIRST MILITARY FACILITY</label><select id="facility"><option>Army base</option></select></div>
+<div class="step-note" id="placementHint">Select a region, then tap a location within it on the map to place your first facility.</div>
+<div class="setup-actions"><button id="clearSite">Clear placement</button><button class="primary" id="startGame" disabled>Establish base &amp; start</button></div>
+<div class="muted" id="setupStatus">Your campaign begins with one facility in the region you choose.</div>
+</div></section>
+<nav id="dock" aria-label="Command menu">
+<button class="dock-btn" data-menu="overview" title="Overview">⌂</button>
+<button class="dock-btn" data-menu="forces" title="Forces">✥</button>
+<button class="dock-btn" data-menu="facilities" title="Facilities">▦</button>
+<button class="dock-btn" data-menu="operations" title="Operations">◎</button>
+<button class="dock-btn" data-menu="intelligence" title="Intelligence">◉</button>
+<button class="dock-btn" data-menu="support" title="Support">✚</button>
+<button class="dock-btn" data-menu="diplomacy" title="Diplomacy">⚑</button>
 </nav>
-<section class="workspace">
-<div class="panel"><div class="maphead"><strong>WORLD MAP</strong><span class="muted" id="worldLabel">No world generated</span></div><div class="stage"><svg id="map" viewBox="0 0 900 540" role="img" aria-label="Fictional strategic world map"><rect width="900" height="540" fill="#173044"/><text x="450" y="270" text-anchor="middle" fill="#d4e1e8" font-size="20">Press GENERATE WORLD to begin</text></svg><div class="hint">Fictional world · illustrative map</div><div class="zoom"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div></div></div>
-<aside class="panel side">
-<section class="wide"><h2>World generation</h2><p class="muted">Generate a fictional world to explore. This is the first playable shell; deeper simulation systems will be added in stages.</p><div class="control"><label for="size">World size</label><select id="size"><option value=".75">Compact</option><option value="1" selected>Standard</option><option value="1.5">Expansive</option></select></div><div class="control"><label for="mix">Country layout</label><select id="mix"><option value="10">Fewer, larger countries</option><option value="18" selected>Mixed sizes</option><option value="27">More, smaller countries</option></select></div></section>
-<section class="wide actions"><button class="primary" id="generate">Generate world</button><button id="randomise">Randomise</button></section>
-<section class="wide stats"><div class="stat"><b id="countries">—</b><small>Countries</small></div><div class="stat"><b id="regions">—</b><small>Land regions</small></div></section>
-<section class="wide"><h2>Selected branch</h2><div class="branchinfo" id="branchInfo"><strong>Army</strong><p class="muted">Land operations, infantry, armour, engineering and logistics.</p></div></section>
-<section class="wide"><h2>System status</h2><div class="status" id="status" role="status">Ready. Generate a world to begin.</div></section>
-</aside></section><footer>Mobile Safari and Chrome friendly · Single-file prototype · No external libraries</footer>
-</main>
+<section id="gamePanel"><div class="panel-head"><span id="gamePanelTitle">COMMAND OVERVIEW</span><button id="closePanel">×</button></div><div class="game-body" id="gamePanelBody"></div></section>
+<div class="statusbar"><span id="status">World setup · Awaiting generation</span></div>
 <script>
 (()=>{"use strict";
-const svg=document.getElementById("map"),ns="http://www.w3.org/2000/svg",palette=["#75845f","#87916c","#9a9671","#718b83","#8b9b8a","#a08d73","#71859a","#8e9a7c"],names=["Aster","Boreal","Caldrin","Demeris","Eldara","Faron","Galen","Hesper","Ilyra","Jorvik","Kestrel","Lydon","Merrow","Nerath","Orlan","Pryth","Quorin","Ravelle","Solen","Tavira","Ulmar","Veyra","Westreach","Xandor","Ysil","Zerath"];
-let zoom=1,paused=false;
-function node(tag,attrs={},txt){const n=document.createElementNS(ns,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(txt!==undefined)n.textContent=txt;return n}
-function rng(seed){let x=seed>>>0;return()=>{x=(x+0x6D2B79F5)|0;let t=Math.imul(x^x>>>15,1|x);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
-function poly(cx,cy,rx,ry,r,points){const a=[],phase=r()*Math.PI*2;for(let i=0;i<points;i++){const t=phase+i*Math.PI*2/points,w=.76+r()*.42;a.push([cx+Math.cos(t)*rx*w,cy+Math.sin(t)*ry*w])}return a.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")+" Z"}
-function generate(){const seed=(Math.random()*4294967295)>>>0,r=rng(seed),factor=+document.getElementById("size").value,count=Math.max(7,Math.round(+document.getElementById("mix").value*factor)),regions=factor===.75?3:factor===1.5?6:4,land=[];
-for(let i=0;i<regions;i++){const cx=115+(i%3)*315+(r()-.5)*85,cy=105+Math.floor(i/3)*260+(r()-.5)*60,rx=95+r()*65,ry=65+r()*55;land.push({cx,cy,rx,ry})}
-svg.replaceChildren();svg.appendChild(node("rect",{width:900,height:540,fill:"#173044"}));
-for(let x=90;x<900;x+=90)svg.appendChild(node("path",{d:`M${x} 0V540`,stroke:"#315064","stroke-width":".7",opacity:".35"}));
-for(let y=90;y<540;y+=90)svg.appendChild(node("path",{d:`M0 ${y}H900`,stroke:"#315064","stroke-width":".7",opacity:".35"}));
-land.forEach((a)=>svg.appendChild(node("path",{d:poly(a.cx,a.cy,a.rx,a.ry,r,22),fill:"#82917e",stroke:"#c4d0bb","stroke-width":"3"})));
-for(let i=0;i<count;i++){const a=land[i%regions],t=r()*Math.PI*2,d=Math.sqrt(r())*.68,cx=Math.max(25,Math.min(875,a.cx+Math.cos(t)*a.rx*d)),cy=Math.max(25,Math.min(515,a.cy+Math.sin(t)*a.ry*d)),rx=22+r()*32,ry=17+r()*25;svg.appendChild(node("path",{d:poly(cx,cy,rx,ry,r,9),fill:palette[Math.floor(r()*palette.length)],stroke:"#293b35","stroke-width":"1.8"}));svg.appendChild(node("circle",{cx,cy,r:3,fill:"#f1e8c5",stroke:"#26352d"}));if(count<=20||i%2===0)svg.appendChild(node("text",{x:cx,y:cy+14,fill:"#17251e","font-size":"10","font-weight":"700","text-anchor":"middle",stroke:"#cbd2b9","stroke-width":"2.4","paint-order":"stroke"},names[i%names.length]))}
-land.forEach(a=>svg.appendChild(node("path",{d:`M${a.cx-a.rx*.45} ${a.cy-a.ry*.35} Q${a.cx-a.rx*.15} ${a.cy} ${a.cx} ${a.cy+a.ry*.1} T${a.cx+a.rx*.48} ${a.cy+a.ry*.55}`,fill:"none",stroke:"#63b5d0","stroke-width":"2.2"})));
-zoom=1;applyZoom();document.getElementById("countries").textContent=count;document.getElementById("regions").textContent=regions;document.getElementById("worldLabel").textContent="WORLD "+seed.toString(16).toUpperCase();document.getElementById("status").textContent="World generated. Choose a branch or generate another."}
-function applyZoom(){const w=900/zoom,h=540/zoom;svg.setAttribute("viewBox",((900-w)/2)+" "+((540-h)/2)+" "+w+" "+h)}
-document.getElementById("generate").addEventListener("click",generate);document.getElementById("randomise").addEventListener("click",generate);document.getElementById("in").addEventListener("click",()=>{zoom=Math.min(2,zoom+.15);applyZoom()});document.getElementById("out").addEventListener("click",()=>{zoom=Math.max(.8,zoom-.15);applyZoom()});
-document.querySelectorAll(".branch").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".branch").forEach(x=>x.classList.remove("active"));b.classList.add("active");const box=document.getElementById("branchInfo");box.style.borderColor=b.dataset.colour;box.replaceChildren();const title=document.createElement("strong");title.textContent=b.dataset.name;const p=document.createElement("p");p.className="muted";p.textContent=b.dataset.info;box.append(title,p)}));
-document.getElementById("pause").addEventListener("click",e=>{paused=!paused;e.currentTarget.textContent=paused?"▶ Resume":"Ⅱ Pause";document.getElementById("status").textContent=paused?"Simulation paused.":"Simulation running."});
-document.getElementById("settings").addEventListener("click",()=>document.getElementById("status").textContent="Settings: adjust world size and country layout before generating.");
+const svg=document.getElementById("map"),NS="http://www.w3.org/2000/svg"),$=id=>document.getElementById(id);
+const landDefs=[{name:"Northern Reach",cx:245,cy:190,rx:185,ry:115},{name:"Western Continent",cx:390,cy:485,rx:225,ry:125},{name:"Eastern Continent",cx:760,cy:245,rx:230,ry:150},{name:"Southern Isles",cx:850,cy:545,rx:145,ry:82}];
+const colours=["#778768","#899477","#a08f70","#6f8c84","#8b9a88","#8c8295","#72859a","#a28a78"];
+let world=[],selectedRegion=-1,selectedBranch="Army",site=null,zoom=1,gameStarted=false,paused=false,openMenu=null,worldSeed=0;
+function el(tag,attrs={},txt){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(txt!==undefined)n.textContent=txt;return n}
+function rand(seed){let x=seed>>>0;return()=>{x=(x+0x6D2B79F5)|0;let t=Math.imul(x^x>>>15,1|x);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
+function path(points){return points.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")+" Z"}
+function irregularHex(cx,cy,r,random){let pts=[];for(let i=0;i<6;i++){let a=Math.PI/3*i-Math.PI/6,rr=r*(.88+random()*.18);pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}return path(pts)}
+function drawWorld(){svg.replaceChildren();svg.append(el("rect",{width:1100,height:680,fill:"#173044"}));
+for(let x=0;x<1100;x+=110)svg.append(el("path",{d:`M${x} 0V680`,stroke:"#315064","stroke-width":".7",opacity:".3"}));
+for(let y=0;y<680;y+=85)svg.append(el("path",{d:`M0 ${y}H1100`,stroke:"#315064","stroke-width":".7",opacity:".3"}));
+const r=rand(worldSeed),names=["Aster","Boreal","Caldrin","Demeris","Eldara","Faron","Galen","Hesper","Ilyra","Jorvik","Kestrel","Lydon","Merrow","Nerath","Orlan","Pryth","Quorin","Ravelle","Solen","Tavira","Ulmar","Veyra","Westreach","Xandor","Ysil","Zerath","Arden","Bracken","Cyris","Dunmere","Estrel","Frostholm","Greymarch","Halden","Ismere","Jaspar","Kelmor","Luneth"];
+world=[];
+landDefs.forEach((d,idx)=>{const outline=[];for(let i=0;i<44;i++){const a=i*Math.PI*2/44,noise=.88+Math.sin(i*2.4+idx)*.07+r()*.09;outline.push([d.cx+Math.cos(a)*d.rx*noise,d.cy+Math.sin(a)*d.ry*noise])}
+const continent=el("path",{d:path(outline),fill:"#7f927e",stroke:"#b5c5ae","stroke-width":"4","data-region":idx,class:"continent"});continent.style.cursor="pointer";continent.addEventListener("click",()=>chooseRegion(idx));svg.append(continent);
+const group=el("g",{"data-country-group":idx});const cellR=+($("countryDensity").value==="sparse"?27:$("countryDensity").value==="mixed"?32:35);
+const stepX=cellR*2.45,stepY=cellR*2.15;let points=[];
+for(let row=-3;row<=3;row++)for(let col=-4;col<=4;col++){const x=d.cx+col*stepX+(row%2)*stepX/2+(r()-.5)*5,y=d.cy+row*stepY+(r()-.5)*5;const nx=(x-d.cx)/d.rx,ny=(y-d.cy)/d.ry;if(nx*nx+ny*ny<.73)points.push([x,y])}
+const density=$("countryDensity").value;if(density==="sparse")points=points.filter((p,i)=>i%2===0);if(density==="mixed")points=points.filter((p,i)=>i%1===0);points=points.slice(0,idx===3?5:Math.round((density==="sparse"?7:density==="mixed"?12:17)*( $("worldSize").value==="compact"?.7:$("worldSize").value==="large"?1.35:1)));
+points.forEach((p,j)=>{const n=names[(idx*9+j)%names.length];group.append(el("path",{d:irregularHex(p[0],p[1],cellR,r),fill:colours[(idx+j)%colours.length],stroke:"#283a32","stroke-width":"2",opacity:".96"}));if(j%2===0||density!=="dense")group.append(el("text",{x:p[0],y:p[1]+3,fill:"#14221b","font-size":"10","font-weight":"800","text-anchor":"middle",stroke:"#cbd5bd","stroke-width":"2.6","paint-order":"stroke"},n))});
+svg.append(group);svg.append(el("text",{x:d.cx,y:d.cy-d.ry-17,fill:"#d8e4e9","font-size":"15","font-weight":"800","text-anchor":"middle"},d.name.toUpperCase()));
+world.push({...d,countries:points.length});
+});
+drawSite();if(!gameStarted)updateRegionList();
+}
+function updateRegionList(){const box=$("regions");box.replaceChildren();landDefs.forEach((d,i)=>{const b=document.createElement("button");b.className="region-btn"+(i===selectedRegion?" active":"");b.textContent=d.name+" · "+world[i].countries+" countries";b.addEventListener("click",()=>chooseRegion(i));box.append(b)})}
+function chooseRegion(i){selectedRegion=i;site=null;updateRegionList();drawWorldSelection();$("placementHint").textContent="Selected "+landDefs[i].name+". Tap a location inside this region to place your first facility.";$("setupStatus").textContent="Region selected. Now choose your starting facility location.";$("startGame").disabled=true;status("Selected region: "+landDefs[i].name)}
+function drawWorldSelection(){svg.querySelectorAll(".continent").forEach((n,i)=>{n.setAttribute("stroke",i===selectedRegion?"#f1d88b":"#b5c5ae");n.setAttribute("stroke-width",i===selectedRegion?"7":"4");n.setAttribute("fill",i===selectedRegion?"#91a786":"#7f927e")});drawSite()}
+function mapPoint(evt){const pt=svg.createSVGPoint();pt.x=evt.clientX;pt.y=evt.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return{x:p.x,y:p.y}}
+function insideRegion(p,d){return ((p.x-d.cx)/d.rx)**2+((p.y-d.cy)/d.ry)**2<.78}
+svg.addEventListener("click",e=>{const p=mapPoint(e);if(!world.length)return;if(gameStarted){status("Map selected · tactical controls will be added here.");return}let idx=selectedRegion;if(idx<0){let nearest=1e9;landDefs.forEach((d,i)=>{const q=((p.x-d.cx)/d.rx)**2+((p.y-d.cy)/d.ry)**2;if(q<nearest){nearest=q;idx=i}});if(idx>=0&&nearest<.9){chooseRegion(idx)}return}if(!insideRegion(p,landDefs[idx])){status("Choose a location inside "+landDefs[idx].name+".");return}site=p;drawSite();$("startGame").disabled=false;$("placementHint").textContent="Starting facility location selected. You can move it by tapping another point in the region.";$("setupStatus").textContent="Ready to establish your first "+$("facility").value.toLowerCase()+"." ;status("Facility location selected")});
+function drawSite(){svg.querySelectorAll(".site-marker").forEach(n=>n.remove());if(!site)return;svg.append(el("circle",{cx:site.x,cy:site.y,r:17,fill:"#e3c36e",opacity:".25",class:"site-marker"}));svg.append(el("circle",{cx:site.x,cy:site.y,r:7,fill:"#f4d36f",stroke:"#17221b","stroke-width":"3",class:"site-marker"}));svg.append(el("path",{d:`M${site.x} ${site.y-26}V${site.y-12}`,stroke:"#f4d36f","stroke-width":"3",class:"site-marker"}))}
+function status(s){$("status").textContent=s}
+function facilitiesFor(branch){const data={"Army":["Army base","Armoured base","Logistics depot"],"Air Force":["Airbase","Helicopter base","Air logistics station"],"Navy":["Naval base","Coastal naval station","Fleet support port"],"Intelligence":["Intelligence centre","Signals station","Reconnaissance post"],"Support":["Support depot","Military hospital","Engineering facility"]};return data[branch]}
+function chooseBranch(name){selectedBranch=name;document.querySelectorAll(".branch").forEach(b=>b.classList.toggle("active",b.dataset.branch===name));$("facility").replaceChildren(...facilitiesFor(name).map(x=>new Option(x,x)));site=null;drawSite();$("startGame").disabled=true;$("placementHint").textContent="Select a region, then tap a location within it on the map to place your first facility."}
+document.querySelectorAll(".branch").forEach(b=>b.addEventListener("click",()=>chooseBranch(b.dataset.branch)));
+$("generate").addEventListener("click",()=>{worldSeed=(Math.random()*0xffffffff)>>>0;selectedRegion=-1;site=null;drawWorld();$("setupStatus").textContent="World generated. Select a region to establish your campaign.";status("New world generated · choose your starting region")});
+$("randomise").addEventListener("click",()=>$("generate").click());
+$("countryDensity").addEventListener("change",()=>{if(world.length){drawWorld();selectedRegion=-1;site=null;$("startGame").disabled=true;status("Country layout updated") }});
+$("worldSize").addEventListener("change",()=>{if(world.length){drawWorld();selectedRegion=-1;site=null;$("startGame").disabled=true}});
+$("facility").addEventListener("change",()=>{site=null;drawSite();$("startGame").disabled=true});
+$("clearSite").addEventListener("click",()=>{site=null;drawSite();$("startGame").disabled=true;$("placementHint").textContent="Tap a location inside your selected region to place your first facility."});
+$("startGame").addEventListener("click",()=>{if(selectedRegion<0||!site)return;gameStarted=true;$("setup").classList.add("hidden");$("dock").style.display="flex";$("mapWrap").style.inset="42px 0 0";$("status").textContent="Campaign established · "+landDefs[selectedRegion].name;$("pause").textContent="Ⅱ Pause";status("Campaign started · "+$("facility").value+" established");drawSite();openGameMenu("overview")});
+function menuContent(key){const data={
+overview:["COMMAND OVERVIEW",["Campaign: Active","Home region: "+(landDefs[selectedRegion]?.name||"—"),"Starting branch: "+selectedBranch,"First facility: "+$("facility").value,"Personnel: 0 · Supplies: 100 · Funding: 100"]],
+forces:["FORCES",["Army formations","Air squadrons","Naval fleets","Intelligence teams","Support units","No units recruited yet."]],
+facilities:["FACILITIES",[""+$("facility").value+" · Established","Build new facility","Facility management","Recruit personnel","Training & specialisation"]],
+operations:["OPERATIONS",["Active operations: 0","Available missions","Regional incidents","Deployment planning","No operations are active yet."]],
+intelligence:["INTELLIGENCE",["Regional surveillance","Situation reports","Reconnaissance network","Threat assessments"]],
+support:["SUPPORT",["Logistics & supplies","Medical services","Engineering support","Maintenance","Humanitarian assistance"]],
+diplomacy:["DIPLOMACY",["International relations","Alliances & agreements","Foreign basing rights","Negotiations","Regional reputation"]]};
+return data[key]}
+function openGameMenu(key){const [title,items]=menuContent(key);$("gamePanelTitle").textContent=title;$("gamePanelBody").replaceChildren();items.forEach((item,i)=>{const row=document.createElement("div");row.className="menu-row";row.textContent=item;$("gamePanelBody").append(row)});$("gamePanel").style.display="flex";document.querySelectorAll(".dock-btn").forEach(b=>b.classList.toggle("active",b.dataset.menu===key));openMenu=key}
+document.querySelectorAll(".dock-btn").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.menu;if(openMenu===k){$("gamePanel").style.display="none";b.classList.remove("active");openMenu=null}else openGameMenu(k)}));
+$("closePanel").addEventListener("click",()=>{$("gamePanel").style.display="none";document.querySelectorAll(".dock-btn").forEach(b=>b.classList.remove("active"));openMenu=null});
+$("closeSetup").addEventListener("click",()=>$("setup").classList.add("hidden"));
+$("pause").addEventListener("click",e=>{paused=!paused;e.currentTarget.textContent=paused?"▶ Resume":"Ⅱ Pause";status(paused?"Simulation paused":"Simulation running")});
+$("settings").addEventListener("click",()=>{if(!gameStarted){status("Choose your branch, region and starting facility to begin.");return}openGameMenu("overview");$("gamePanelTitle").textContent="SETTINGS";$("gamePanelBody").replaceChildren();["Simulation speed: Normal","Map layers: Political · Military · Terrain","Save campaign","Return to world setup"].forEach(t=>{const d=document.createElement("div");d.className="menu-row";d.textContent=t;$("gamePanelBody").append(d)})});
+function applyZoom(){const w=1100/zoom,h=680/zoom;svg.setAttribute("viewBox",((1100-w)/2)+" "+((680-h)/2)+" "+w+" "+h)}
+$("zoomIn").addEventListener("click",()=>{zoom=Math.min(2.5,zoom+.15);applyZoom()});$("zoomOut").addEventListener("click",()=>{zoom=Math.max(.8,zoom-.15);applyZoom()});$("north").addEventListener("click",()=>{zoom=1;applyZoom()});
+chooseBranch("Army");
 })();
-</script></body></html>
+</script>
+</body>
+</html>
