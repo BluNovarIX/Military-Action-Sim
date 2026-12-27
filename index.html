@@ -55,7 +55,7 @@ header{height:46px;position:absolute;z-index:10;left:0;right:0;top:0;background:
 <div class="statusbar"><span id="status">World setup · Awaiting generation</span></div>
 <script>
 (()=>{"use strict";
-const svg=document.getElementById("map"),NS="http://www.w3.org/2000/svg"),$=id=>document.getElementById(id);
+const svg=document.getElementById("map"),NS="http://www.w3.org/2000/svg",$=id=>document.getElementById(id);
 const landDefs=[{name:"Northern Reach",cx:245,cy:190,rx:185,ry:115},{name:"Western Continent",cx:390,cy:485,rx:225,ry:125},{name:"Eastern Continent",cx:760,cy:245,rx:230,ry:150},{name:"Southern Isles",cx:850,cy:545,rx:145,ry:82}];
 const colours=["#778768","#899477","#a08f70","#6f8c84","#8b9a88","#8c8295","#72859a","#a28a78"];
 let world=[],selectedRegion=-1,selectedBranch="Army",site=null,zoom=1,gameStarted=false,paused=false,openMenu=null,worldSeed=0;
@@ -69,7 +69,7 @@ for(let y=0;y<680;y+=85)svg.append(el("path",{d:`M0 ${y}H1100`,stroke:"#315064",
 const r=rand(worldSeed),names=["Aster","Boreal","Caldrin","Demeris","Eldara","Faron","Galen","Hesper","Ilyra","Jorvik","Kestrel","Lydon","Merrow","Nerath","Orlan","Pryth","Quorin","Ravelle","Solen","Tavira","Ulmar","Veyra","Westreach","Xandor","Ysil","Zerath","Arden","Bracken","Cyris","Dunmere","Estrel","Frostholm","Greymarch","Halden","Ismere","Jaspar","Kelmor","Luneth"];
 world=[];
 landDefs.forEach((d,idx)=>{const outline=[];for(let i=0;i<44;i++){const a=i*Math.PI*2/44,noise=.88+Math.sin(i*2.4+idx)*.07+r()*.09;outline.push([d.cx+Math.cos(a)*d.rx*noise,d.cy+Math.sin(a)*d.ry*noise])}
-const continent=el("path",{d:path(outline),fill:"#7f927e",stroke:"#b5c5ae","stroke-width":"4","data-region":idx,class:"continent"});continent.style.cursor="pointer";continent.addEventListener("click",()=>chooseRegion(idx));svg.append(continent);
+const continent=el("path",{d:path(outline),fill:"#7f927e",stroke:"#b5c5ae","stroke-width":"4","data-region":idx,class:"continent"});continent.style.cursor="pointer";continent.addEventListener("click",e=>{e.stopPropagation();chooseRegion(idx)});svg.append(continent);
 const group=el("g",{"data-country-group":idx});const cellR=+($("countryDensity").value==="sparse"?27:$("countryDensity").value==="mixed"?32:35);
 const stepX=cellR*2.45,stepY=cellR*2.15;let points=[];
 for(let row=-3;row<=3;row++)for(let col=-4;col<=4;col++){const x=d.cx+col*stepX+(row%2)*stepX/2+(r()-.5)*5,y=d.cy+row*stepY+(r()-.5)*5;const nx=(x-d.cx)/d.rx,ny=(y-d.cy)/d.ry;if(nx*nx+ny*ny<.73)points.push([x,y])}
